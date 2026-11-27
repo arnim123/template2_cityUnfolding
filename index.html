@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Explore Arnim Goyal’s portfolio through a handmade paper city of motion, graphic design and creative coding.">
+  <title>Folded City — Arnim Goyal’s design portfolio</title>
+  <script>if(/^#\/work\/[^/]+\/?$/.test(location.hash))document.documentElement.classList.add('room-boot')</script>
+  <style>html.room-boot,html.room-boot body{background:#222b32}html.room-boot #home{visibility:hidden}</style>
+  <link rel="icon" href="./fold.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/roboto-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#/work">Skip to the project index</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#/" class="wordmark" aria-label="Folded City home">
+        <svg viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 8 14 3l12 5 12-5-3 23-12 5-12-5-10 4Z" fill="#f9eed2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m14 3-3 23 12 5 3-23Z" fill="#ba4635" stroke="currentColor" stroke-width="1.6"/><path d="m26 8 12-5-3 23-12 5Z" fill="#4e6684" stroke="currentColor" stroke-width="1.6"/><path d="m3 16 9-4 12 6 12-6M6 12l3 1m17 11 7-3" stroke="#f6e6c9" stroke-width="1.9"/></svg>
+        <span>Folded City</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#/work" data-nav="work">Work</a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/contact" data-nav="contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="spread">
+      <div class="intro">
+        <div class="intro-title">
+          <div class="kicker"><span class="ink-line"></span> An interactive portfolio</div>
+          <h1>Folded City<span>.</span></h1>
+        </div>
+        <div class="intro-note">
+          <span class="printer-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p>A paper city of motion, graphic design<br class="wide-break"> and creative coding by <a href="#/about">Arnim Goyal</a>.</p>
+        </div>
+      </div>
+      <div id="map-slot"><section class="map-stage" id="map-stage" aria-label="Interactive paper city">
+        <div id="city-canvas"></div>
+        <div class="map-tools">
+          <div class="view-switch" role="group" aria-label="Portfolio view">
+            <button type="button" id="view-map" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.4 6.8 2.5l4.5 2.1L16 2.7v10.8l-4.7 1.9-4.5-2.1L2 15.2Zm4.8-1.9v10.8m4.5-8.7v10.8"/></svg> Map</button>
+            <a href="#/work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4h10M6 9h10M6 14h10M2 4h1m-1 5h1m-1 5h1"/></svg> Index</a>
+            <button type="button" id="view-explore" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8"/><path d="m12.5 5.4-1.8 5.2-5.2 1.9 1.9-5.3Z"/><path d="m7.4 7.2 3.3 3.4"/></svg> Explore</button>
+          </div>
+          <button class="expand-map" id="expand-map" aria-label="Expand map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+        </div>
+        <div id="map-hotspots" aria-label="Map features"></div>
+        <a href="#/work/the-rialto-cinema" class="building-label" id="building-label">
+          <span class="label-meta"><i></i><span id="building-meta">01 / 06 &nbsp;·&nbsp; Motion design</span></span>
+          <span class="label-title"><span id="building-title">The Rialto Cinema</span><span class="corner-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <button class="unfold-action" id="unfold-action"><span class="down-circle" aria-hidden="true">↓</span><span id="unfold-text">Scroll to unfold</span></button>
+        <div class="explore-hint" id="explore-hint" hidden>
+          <span class="mouse-hint">Drag to pan · Scroll to zoom · Shift-drag to rotate</span>
+          <span class="touch-hint">Drag to pan · Pinch to zoom · Twist to rotate</span>
+          <button type="button" aria-label="Dismiss map hint">×</button>
+        </div>
+        <div class="explore-tools" id="explore-tools" role="group" aria-label="Explore camera controls" hidden>
+          <div class="tool-pair">
+            <button type="button" data-camera="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" data-camera="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          </div>
+          <div class="tool-pair">
+            <button type="button" data-camera="left" aria-label="Rotate left" title="Rotate left (Q)">◀</button>
+            <button type="button" data-camera="right" aria-label="Rotate right" title="Rotate right (E)">▶</button>
+          </div>
+          <button type="button" data-camera="reset" class="reset-view"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8a6 6 0 1 1 .8 4.2M3 3.6v4.6h4.6"/></svg>Reset view</button>
+        </div>
+      </section></div>
+      <nav class="directory" aria-label="Building directory">
+        <div class="directory-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 9h11M2 14h14"/></svg><span>Building index</span></div>
+        <div id="station-list"></div>
+      </nav>
+    </div>
+  </main>
+  <main id="pages" hidden tabindex="-1"></main>
+  <div id="approach" hidden></div>
+  <main id="interior" hidden tabindex="-1">
+    <div class="room-bar">
+      <a class="room-back" href="#/"><span aria-hidden="true">←</span> Return to the city</a>
+      <span class="room-address"></span>
+    </div>
+    <div id="room-content"></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
